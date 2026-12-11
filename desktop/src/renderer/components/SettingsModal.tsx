@@ -10,9 +10,8 @@ interface SettingsModalProps {
 
 export function SettingsModal({ onClose }: SettingsModalProps) {
   const dispatch = useAppDispatch();
-  const { name, serverUrl, hasPassword } = useAppSelector((state) => state.device);
+  const { name, hasPassword } = useAppSelector((state) => state.device);
   const [draftName, setDraftName] = useState(name);
-  const [draftUrl, setDraftUrl] = useState(serverUrl);
   const [password, setPassword] = useState('');
   const [clearPassword, setClearPassword] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -21,7 +20,7 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
     event.preventDefault();
     setSaving(true);
 
-    const patch: ConfigPatch = { name: draftName, serverUrl: draftUrl };
+    const patch: ConfigPatch = { name: draftName };
     if (clearPassword) {
       patch.password = null;
     } else if (password) {
@@ -30,7 +29,7 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
 
     const saved = await window.remoteDesk.saveConfig(patch);
     dispatch(deviceActions.settingsSaved(saved));
-    if (saved.name !== name || saved.serverUrl !== serverUrl) {
+    if (saved.name !== name) {
       remote.start(saved);
     }
     setSaving(false);
@@ -52,10 +51,6 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
         <label className="field">
           <span>Device name</span>
           <input value={draftName} onChange={(event) => setDraftName(event.target.value)} />
-        </label>
-        <label className="field">
-          <span>Signaling server</span>
-          <input value={draftUrl} onChange={(event) => setDraftUrl(event.target.value)} />
         </label>
         <label className="field">
           <span>Unattended password</span>

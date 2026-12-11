@@ -30,6 +30,9 @@ function keep(entry) {
   if (EXCLUDED.has(entry.name)) {
     return false;
   }
+  if (entry.name.endsWith('.map')) {
+    return false;
+  }
   if (entry.parentDir === 'locales' && !KEEP_LOCALES.has(entry.name)) {
     return false;
   }

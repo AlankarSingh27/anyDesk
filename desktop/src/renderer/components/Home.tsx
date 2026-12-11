@@ -35,7 +35,7 @@ const STATUS_TEXT = {
 } as const;
 
 export function Home({ onOpenSettings }: HomeProps) {
-  const { deviceId, name, status, error, hasPassword, serverUrl } = useAppSelector((state) => state.device);
+  const { deviceId, name, status, error, hasPassword } = useAppSelector((state) => state.device);
   const phase = useAppSelector((state) => state.session.phase);
   const [target, setTarget] = useState('');
   const [copied, setCopied] = useState(false);
@@ -227,7 +227,7 @@ export function Home({ onOpenSettings }: HomeProps) {
                   <p>{STATUS_TEXT[status]}</p>
                   <div className="card-status">
                     <span className={`dot ${status}`} />
-                    {name} · {serverUrl}
+                    {name}
                   </div>
                 </div>
                 <div className="card blue">

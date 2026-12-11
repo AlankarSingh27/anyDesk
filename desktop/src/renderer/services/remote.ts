@@ -120,7 +120,7 @@ class RemoteService {
     };
 
     ws.onerror = () => {
-      store.dispatch(deviceActions.failed(`Cannot reach ${config.serverUrl}`));
+      store.dispatch(deviceActions.failed('Cannot reach the RemoteDesk service'));
     };
 
     ws.onclose = () => {

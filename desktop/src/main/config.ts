@@ -12,7 +12,18 @@ export interface AppConfig {
   passwordKey: string | null;
 }
 
-const DEFAULT_SERVER_URL = 'ws://localhost:8080/ws';
+const DEFAULT_SERVER_URL = 'wss://remotedesk-server-26sz.onrender.com/ws';
+
+// Earlier builds defaulted to a machine-local address and stored it in config.json.
+// That is unreachable now that the server is hosted, and the field is no longer editable.
+function isStaleServerUrl(url: string): boolean {
+  try {
+    const host = new URL(url).hostname;
+    return host === 'localhost' || /^(127\.|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host);
+  } catch {
+    return true;
+  }
+}
 
 class ConfigStore {
   private cache: AppConfig | null = null;
@@ -37,6 +48,10 @@ class ConfigStore {
       } catch (error) {
         console.warn('[config] unreadable config file, starting fresh', error);
       }
+    }
+
+    if (isStaleServerUrl(config.serverUrl)) {
+      config.serverUrl = DEFAULT_SERVER_URL;
     }
 
     this.cache = config;
